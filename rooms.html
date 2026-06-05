@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Rooms — La Ville Hotel, Alderney</title>
+  <meta name="description" content="Seven room types at La Ville Hotel — twin, double, king suite, triple, family and quad family suite. All en-suite, in the heart of Alderney.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .rooms-intro {
+      padding: 56px 32px 0;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+    }
+    .rooms-intro p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    .room-entry {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .room-entry:last-of-type { border-bottom: none; }
+    .room-entry.flip { direction: rtl; }
+    .room-entry.flip > * { direction: ltr; }
+
+    .room-entry-gallery {
+      position: relative;
+    }
+    .room-entry-main {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .room-entry-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .room-entry-main:hover img { transform: scale(1.03); }
+
+    .room-number {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: var(--brass-light);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: -1;
+    }
+
+    .room-entry-info {}
+    .room-entry-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+    .room-entry-info h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--green);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+    .room-entry-sleeps {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .room-entry-rule { width: 32px; height: 1px; background: var(--brass); margin-bottom: 20px; }
+    .room-entry-info p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+    .room-amenities {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      margin-bottom: 32px;
+    }
+    .amenity {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .amenity::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--brass);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .rooms-book-banner {
+      background: var(--green);
+      padding: 96px 32px;
+      text-align: center;
+    }
+    .rooms-book-banner h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--white);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+    .rooms-book-banner p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 400px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+    }
+    .rooms-book-banner .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .room-entry { grid-template-columns: 1fr; gap: 32px; }
+      .room-entry.flip { direction: ltr; }
+      .room-number { display: none; }
+      .rooms-intro { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav solid" id="nav">
+    <div class="nav-inner">
+      <ul class="nav-left">
+        <li><a href="rooms.html" class="active">Rooms</a></li>
+        <li><a href="bar-restaurant.html">Restaurant</a></li>
+        <li><a href="chez-bar.html">The Chez</a></li>
+      </ul>
+      <a href="index.html" class="nav-logo">La Ville</a>
+      <ul class="nav-right">
+        <li><a href="alderney.html">Alderney</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="nav-book-btn">Book</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" id="menuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <button class="nav-drawer-close" id="menuClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Our Rooms</a>
+    <a href="bar-restaurant.html">Bar &amp; Restaurant</a>
+    <a href="chez-bar.html">The Chez Bar</a>
+    <a href="food-dude.html">Food Dude</a>
+    <a href="alderney.html">Alderney</a>
+    <a href="contact.html">Contact &amp; Book</a>
+  </nav>
+
+  <div class="page-hero">
+    <h1>Our Rooms</h1>
+    <div class="page-hero-rule"></div>
+    <p>Seven comfortable en-suite rooms — from cosy doubles to spacious family suites.</p>
+  </div>
+
+  <div style="background:var(--white);padding-bottom:0">
+
+    <!-- Twin Room -->
+    <div class="room-entry">
+      <div class="room-entry-gallery">
+        <div class="room-number">01</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/twin-lv/800/600" alt="Twin Room">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Room Type</p>
+        <h2>Twin Room</h2>
+        <p class="room-entry-sleeps">Two single beds &nbsp;·&nbsp; Sleeps 2</p>
+        <div class="room-entry-rule"></div>
+        <p>Light, comfortable and practical — our twin room is the ideal choice for two friends or colleagues sharing. Everything you need for a great stay, with easy access to the heart of Alderney town just outside the door.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">Two single beds</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+    <!-- Double Room -->
+    <div class="room-entry flip" style="background:var(--stone)">
+      <div class="room-entry-gallery">
+        <div class="room-number">02</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/double-lv/800/600" alt="Double Room">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Room Type</p>
+        <h2>Double Room</h2>
+        <p class="room-entry-sleeps">Double bed &nbsp;·&nbsp; Sleeps 2</p>
+        <div class="room-entry-rule"></div>
+        <p>A warm and welcoming double room — perfect for couples looking for a comfortable, relaxing base to explore the island. Clean, well-appointed and just steps from everything Alderney has to offer.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">Double bed</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+    <!-- King Size Suite -->
+    <div class="room-entry">
+      <div class="room-entry-gallery">
+        <div class="room-number">03</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/king-lv/800/600" alt="King Size Suite">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Suite</p>
+        <h2>King Size Suite</h2>
+        <p class="room-entry-sleeps">King-size bed &nbsp;·&nbsp; Sleeps 2</p>
+        <div class="room-entry-rule"></div>
+        <p>Our finest room. The King Size Suite offers a more indulgent experience — a generous layout, a luxurious king-size bed and premium furnishings throughout. Ideal for a special occasion or simply treating yourself to the best La Ville has to offer.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">King-size bed</div>
+          <div class="amenity">Premium furnishings</div>
+          <div class="amenity">Spacious layout</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+    <!-- Triple Room -->
+    <div class="room-entry flip" style="background:var(--stone)">
+      <div class="room-entry-gallery">
+        <div class="room-number">04</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/triple-lv/800/600" alt="Triple Room">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Room Type</p>
+        <h2>Triple Room</h2>
+        <p class="room-entry-sleeps">Three single beds &nbsp;·&nbsp; Sleeps 3</p>
+        <div class="room-entry-rule"></div>
+        <p>Spacious and practical, our triple room is perfect for three friends, family members or colleagues travelling together. Great value without compromising on comfort.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">Three single beds</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+    <!-- Family Room Sleeps 4 -->
+    <div class="room-entry">
+      <div class="room-entry-gallery">
+        <div class="room-number">05</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/fam4-lv/800/600" alt="Family Room Sleeps 4">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Family Room</p>
+        <h2>Family Room<br><em style="font-size:1.2rem;color:var(--muted)">Sleeps 4</em></h2>
+        <p class="room-entry-sleeps">Family room &nbsp;·&nbsp; Sleeps 4</p>
+        <div class="room-entry-rule"></div>
+        <p>A generously sized family room designed with island holidays in mind. Plenty of space for everyone — come back from the beach, freshen up, and head straight out for dinner. Everything a family needs, right in the centre of town.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">Sleeps 4 guests</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+    <!-- Family Room Sleeps 5 -->
+    <div class="room-entry flip" style="background:var(--stone)">
+      <div class="room-entry-gallery">
+        <div class="room-number">06</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/fam5-lv/800/600" alt="Family Room Sleeps 5">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Family Room</p>
+        <h2>Family Room<br><em style="font-size:1.2rem;color:var(--muted)">Sleeps 5</em></h2>
+        <p class="room-entry-sleeps">Large family room &nbsp;·&nbsp; Sleeps 5</p>
+        <div class="room-entry-rule"></div>
+        <p>Our larger family room — because sometimes five is the magic number. Whether it's a family of five or a group of friends, this room gives everyone the space to spread out and enjoy a proper island stay.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">Sleeps 5 guests</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+    <!-- Quad Family Suite -->
+    <div class="room-entry">
+      <div class="room-entry-gallery">
+        <div class="room-number">07</div>
+        <div class="room-entry-main">
+          <img src="https://picsum.photos/seed/quad-lv/800/600" alt="Quad Family Suite">
+        </div>
+      </div>
+      <div class="room-entry-info">
+        <p class="room-entry-label">Family Suite</p>
+        <h2>Quad Family Suite</h2>
+        <p class="room-entry-sleeps">Suite layout &nbsp;·&nbsp; Sleeps 4</p>
+        <div class="room-entry-rule"></div>
+        <p>A suite-style layout that gives a family the space and flexibility to truly unwind. More room to move, more room to breathe — and with Alderney's beaches just around the corner, the perfect base for an unforgettable island holiday.</p>
+        <div class="room-amenities">
+          <div class="amenity">En-suite bathroom</div>
+          <div class="amenity">Free Wi-Fi</div>
+          <div class="amenity">Tea &amp; coffee</div>
+          <div class="amenity">Flat-screen TV</div>
+          <div class="amenity">Sleeps 4 guests</div>
+          <div class="amenity">Suite layout</div>
+          <div class="amenity">Premium furnishings</div>
+          <div class="amenity">Daily housekeeping</div>
+        </div>
+        <a href="contact.html" class="btn btn-dark">Enquire &amp; Book</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rooms-book-banner">
+    <h2>Ready to book your room?</h2>
+    <p>Contact us directly to check availability — we'd love to welcome you to La Ville.</p>
+    <div class="btns">
+      <a href="contact.html" class="btn btn-brass">Send an Enquiry</a>
+      <a href="tel:+441481824784" class="btn btn-outline-light">+44 1481 824784</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-name">La Ville</div>
+          <p class="footer-tagline">A warm, independent hotel in the heart of Alderney — Victoria Street, Channel Islands.</p>
+          <div class="footer-social">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Instagram">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Our Rooms</a></li>
+            <li><a href="bar-restaurant.html">Bar &amp; Restaurant</a></li>
+            <li><a href="chez-bar.html">The Chez Bar</a></li>
+            <li><a href="food-dude.html">Food Dude</a></li>
+            <li><a href="alderney.html">Alderney</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Restaurant Hours</h5>
+          <ul>
+            <li><a>Breakfast · Daily · 7:30–10:00</a></li>
+            <li><a>Lunch · Tue–Sat · 12:00–15:00</a></li>
+            <li><a>Dinner · Tue–Sat · 18:00–21:00</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            <a href="tel:+441481824784">+44 1481 824784</a><br>
+            <a href="mailto:lavillehotel@gmail.com">lavillehotel@gmail.com</a><br><br>
+            Victoria Street<br>Alderney, GY9 3TA<br>Channel Islands
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 La Ville Hotel, Alderney</span>
+        <span>Victoria Street · Alderney · GY9 3TA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navDrawer').classList.add('open'));
+    document.getElementById('menuClose').addEventListener('click', () => document.getElementById('navDrawer').classList.remove('open'));
+  </script>
+</body>
+</html>

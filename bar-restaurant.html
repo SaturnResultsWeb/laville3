@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar &amp; Restaurant — La Ville Hotel, Alderney</title>
+  <meta name="description" content="La Ville Hotel bar and restaurant. Breakfast daily, lunch and dinner Tuesday to Saturday. Fresh food in the heart of Alderney.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .restaurant-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .restaurant-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/restaurant-hero/1920/900') center/cover no-repeat;
+    }
+    .restaurant-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(28,58,46,0.55);
+    }
+    .restaurant-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .restaurant-hero-content h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--white);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .restaurant-hero-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 400px;
+      line-height: 1.75;
+    }
+
+    .hours-banner {
+      background: var(--brass);
+      padding: 0 32px;
+    }
+    .hours-banner-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .hour-item {
+      padding: 32px 24px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .hour-item:last-child { border-right: none; }
+    .hour-item-icon { font-size: 28px; flex-shrink: 0; }
+    .hour-item strong { display: block; font-size: 15px; color: var(--white); font-weight: 600; margin-bottom: 3px; }
+    .hour-item span { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .about-text {
+      padding: 80px 72px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .about-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 20px;
+    }
+    .about-rule { width: 32px; height: 1px; background: var(--brass); margin-bottom: 20px; }
+    .about-text h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--green);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+    .about-text p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+      max-width: 440px;
+    }
+    .about-text .btn { margin-top: 8px; align-self: flex-start; }
+    .about-img {
+      background: url('https://picsum.photos/seed/restaurant-inside/800/520') center/cover no-repeat;
+    }
+
+    .menu-section {
+      padding: 96px 32px;
+      background: var(--stone);
+    }
+    .menu-inner { max-width: 1280px; margin: 0 auto; }
+    .menu-head { margin-bottom: 56px; }
+    .menu-head p {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 12px;
+    }
+    .menu-head h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--green);
+      font-style: italic;
+      font-weight: 300;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .menu-item {
+      background: var(--white);
+      padding: 40px 36px;
+      transition: background var(--t);
+    }
+    .menu-item:hover { background: var(--green); }
+    .menu-item:hover h3, .menu-item:hover p { color: rgba(255,255,255,0.9); }
+    .menu-time {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 16px;
+      transition: color var(--t);
+    }
+    .menu-item:hover .menu-time { color: var(--brass); }
+    .menu-item h3 {
+      font-size: 1.5rem;
+      color: var(--green);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 12px;
+      transition: color var(--t);
+    }
+    .menu-item p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      transition: color var(--t);
+    }
+
+    .book-strip {
+      padding: 80px 32px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .book-strip h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--green);
+      font-style: italic;
+      font-weight: 300;
+    }
+    .book-strip p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .book-strip-btns { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+
+    @media (max-width: 900px) {
+      .hours-banner-inner { grid-template-columns: 1fr; }
+      .hour-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+      .hour-item:last-child { border-bottom: none; }
+      .about-section { grid-template-columns: 1fr; }
+      .about-img { min-height: 360px; }
+      .about-text { padding: 56px 32px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .book-strip { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav solid" id="nav">
+    <div class="nav-inner">
+      <ul class="nav-left">
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="bar-restaurant.html" class="active">Restaurant</a></li>
+        <li><a href="chez-bar.html">The Chez</a></li>
+      </ul>
+      <a href="index.html" class="nav-logo">La Ville</a>
+      <ul class="nav-right">
+        <li><a href="alderney.html">Alderney</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="nav-book-btn">Book</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" id="menuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <button class="nav-drawer-close" id="menuClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Our Rooms</a>
+    <a href="bar-restaurant.html">Bar &amp; Restaurant</a>
+    <a href="chez-bar.html">The Chez Bar</a>
+    <a href="food-dude.html">Food Dude</a>
+    <a href="alderney.html">Alderney</a>
+    <a href="contact.html">Contact &amp; Book</a>
+  </nav>
+
+  <div style="padding-top:80px">
+    <div class="restaurant-hero">
+      <div class="restaurant-hero-bg"></div>
+      <div class="restaurant-hero-content">
+        <h1>Bar &amp;<br>Restaurant</h1>
+        <p>Fresh food, warm hospitality and a welcoming atmosphere — served every day at La Ville.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hours-banner">
+    <div class="hours-banner-inner">
+      <div class="hour-item">
+        <span class="hour-item-icon">🌅</span>
+        <div><strong>Breakfast</strong><span>Daily · 7:30am – 10:00am</span></div>
+      </div>
+      <div class="hour-item">
+        <span class="hour-item-icon">☀️</span>
+        <div><strong>Lunch</strong><span>Tuesday – Saturday · 12:00pm – 3:00pm</span></div>
+      </div>
+      <div class="hour-item">
+        <span class="hour-item-icon">🌙</span>
+        <div><strong>Dinner</strong><span>Tuesday – Saturday · 6:00pm – 9:00pm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-text">
+      <p class="about-label">Our Restaurant</p>
+      <div class="about-rule"></div>
+      <h2>Good food, every day</h2>
+      <p>The La Ville restaurant is the kind of place where you settle in and feel instantly at home. We focus on fresh, quality ingredients, honest cooking and the sort of attentive service that makes mealtimes genuinely enjoyable.</p>
+      <p>Whether it's a full cooked breakfast before a day exploring the island, a long relaxed lunch or a proper sit-down dinner, we've got you covered.</p>
+      <a href="contact.html" class="btn btn-dark">Reserve a Table</a>
+    </div>
+    <div class="about-img"></div>
+  </div>
+
+  <section class="menu-section">
+    <div class="menu-inner">
+      <div class="menu-head">
+        <p>What We Serve</p>
+        <h2>Morning, noon and night</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <p class="menu-time">7:30 – 10:00 · Daily</p>
+          <h3>Breakfast</h3>
+          <p>Start your day the right way with a full cooked breakfast, lighter options and great coffee. The perfect fuel for a day on the island.</p>
+        </div>
+        <div class="menu-item">
+          <p class="menu-time">12:00 – 15:00 · Tue – Sat</p>
+          <h3>Lunch</h3>
+          <p>A relaxed midday menu featuring daily specials, lighter bites and refreshing drinks. Take your time — there's no rush here.</p>
+        </div>
+        <div class="menu-item">
+          <p class="menu-time">18:00 – 21:00 · Tue – Sat</p>
+          <h3>Dinner</h3>
+          <p>An evening menu of freshly prepared dishes using the best local and seasonal produce. The perfect end to an Alderney day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--white)">
+    <div class="book-strip">
+      <div>
+        <h2>Reserve your table</h2>
+        <p>Call us or send a message — we'd love to look after you.</p>
+      </div>
+      <div class="book-strip-btns">
+        <a href="contact.html" class="btn btn-dark">Get in Touch</a>
+        <a href="tel:+441481824784" class="btn btn-outline">+44 1481 824784</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-name">La Ville</div>
+          <p class="footer-tagline">A warm, independent hotel in the heart of Alderney — Victoria Street, Channel Islands.</p>
+          <div class="footer-social">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Instagram">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Our Rooms</a></li>
+            <li><a href="bar-restaurant.html">Bar &amp; Restaurant</a></li>
+            <li><a href="chez-bar.html">The Chez Bar</a></li>
+            <li><a href="food-dude.html">Food Dude</a></li>
+            <li><a href="alderney.html">Alderney</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Restaurant Hours</h5>
+          <ul>
+            <li><a>Breakfast · Daily · 7:30–10:00</a></li>
+            <li><a>Lunch · Tue–Sat · 12:00–15:00</a></li>
+            <li><a>Dinner · Tue–Sat · 18:00–21:00</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            <a href="tel:+441481824784">+44 1481 824784</a><br>
+            <a href="mailto:lavillehotel@gmail.com">lavillehotel@gmail.com</a><br><br>
+            Victoria Street<br>Alderney, GY9 3TA<br>Channel Islands
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 La Ville Hotel, Alderney</span>
+        <span>Victoria Street · Alderney · GY9 3TA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navDrawer').classList.add('open'));
+    document.getElementById('menuClose').addEventListener('click', () => document.getElementById('navDrawer').classList.remove('open'));
+  </script>
+</body>
+</html>
